@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue: #2563eb; --indigo: #4f46e5; --cyan: #06b6d4; --ink: #0f172a; --muted: #64748b; --bg: #f1f5f9; --card: #ffffff; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Poppins', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(15,23,42,0.92); backdrop-filter: blur(8px); display: flex; justify-content: center; gap: 28px; padding: 14px 20px; }
+    nav a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    nav a:hover { color: #fff; }
+
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #4f46e5 100%); color: #fff; text-align: center; padding: 80px 20px 120px; position: relative; overflow: hidden; }
+    header::before, header::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.06); }
+    header::before { width: 320px; height: 320px; top: -100px; left: -80px; }
+    header::after { width: 240px; height: 240px; bottom: -90px; right: -60px; }
+    .avatar { width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--blue)); border: 4px solid rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.35); position: relative; z-index: 1; }
+    header h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -1px; position: relative; z-index: 1; }
+    header .role { margin: 8px 0 22px; font-size: 1.1rem; color: #bfdbfe; position: relative; z-index: 1; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; position: relative; z-index: 1; }
+    .badges span { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 6px 16px; border-radius: 999px; font-size: 0.85rem; }
+
+    main { max-width: 900px; margin: -70px auto 0; padding: 0 20px 40px; position: relative; z-index: 2; }
+    section { background: var(--card); border-radius: 18px; padding: 30px 34px; margin-bottom: 26px; box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+    h2 { margin: 0 0 18px; font-size: 1.5rem; display: flex; align-items: center; gap: 12px; }
+    h2::before { content: ""; width: 6px; height: 28px; border-radius: 4px; background: linear-gradient(var(--blue), var(--cyan)); }
+    p { margin: 0; color: #334155; }
+
+    .skills { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .skills li { background: linear-gradient(135deg, #eff6ff, #eef2ff); border: 1px solid #dbeafe; border-radius: 12px; padding: 14px 18px; transition: transform .2s, box-shadow .2s; }
+    .skills li:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(37,99,235,0.18); }
+    .skills strong { display: block; color: var(--blue); font-size: 0.85rem; text-transform: uppercase; letter-spacing: .5px; }
+
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 3px solid #bfdbfe; }
+    .timeline li { position: relative; margin-bottom: 22px; padding-left: 14px; }
+    .timeline li:last-child { margin-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -36px; top: 8px; width: 15px; height: 15px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--blue); }
+    .timeline .year { display: inline-block; background: var(--blue); color: #fff; font-size: 0.75rem; padding: 2px 12px; border-radius: 999px; margin-bottom: 4px; }
+    .timeline b { display: block; }
+    .timeline small { color: var(--muted); font-size: 0.88rem; }
+
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #e2e8f0; border-top: 4px solid var(--indigo); border-radius: 12px; padding: 18px; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(79,70,229,0.15); }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .card p { font-size: 0.88rem; }
+    .tag { display: inline-block; margin-top: 10px; background: #eef2ff; color: var(--indigo); font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; }
+
+    .contact { text-align: center; background: linear-gradient(135deg, #1e3a8a, #4f46e5); color: #fff; }
+    .contact h2 { justify-content: center; }
+    .contact h2::before { display: none; }
+    .contact p { color: #dbeafe; margin-bottom: 20px; }
+    .btn { display: inline-block; background: #fff; color: var(--blue); text-decoration: none; font-weight: 600; padding: 12px 30px; border-radius: 999px; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+    footer { text-align: center; color: var(--muted); padding: 10px 20px 40px; font-size: 0.85rem; }
+    @media (max-width: 600px) { section { padding: 24px 20px; } nav { gap: 16px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <div class="avatar">NK</div>
+    <h1>Nikesh K</h1>
+    <p class="role">Electronics &amp; Communication Engineering Student</p>
+    <div class="badges">
+      <span>Embedded Systems</span>
+      <span>PCB Design</span>
+      <span>Java</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>Hello! I am Nikesh K, an Electronics and Communication Engineering student with a strong foundation in embedded systems, PCB design and Java programming. I have hands-on experience with EasyEDA and Altium Designer, and have worked on projects using ESP32, GPS, RFID and GSM modules. I am interested in embedded systems, the semiconductor industry and software development. This page is my first project published on GitHub.</p>
+    </section>
+
+    <section id="skills">
+      <h2>My Skills</h2>
+      <ul class="skills">
+        <li><strong>Programming</strong>Java, C, MySQL</li>
+        <li><strong>Embedded Systems</strong>ESP32, Microcontrollers, GPS, RFID, GSM</li>
+        <li><strong>PCB Design</strong>Schematic Design, PCB Layout, DRC</li>
+        <li><strong>Tools</strong>EasyEDA, Altium Designer</li>
+        <li><strong>Soft Skills</strong>Communication, Adaptability, Time Management</li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2>My Education</h2>
+      <ul class="timeline">
+        <li><span class="year">2024 &ndash; 2028</span><b>B.E. Electronics and Communication Engineering</b><small>M. Kumarasamy College of Engineering, Karur &middot; CGPA 7.99/10 (up to 4th semester)</small></li>
+        <li><span class="year">2024</span><b>HSC</b><small>TNPL Matric Higher Secondary School &middot; 84%</small></li>
+        <li><span class="year">2022</span><b>SSLC</b><small>TNPL Matric Higher Secondary School &middot; 91%</small></li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="card"><h3>College Bus Tracking System</h3><p>Real-time bus location, student identification and arrival notifications.</p><span class="tag">ESP32 &middot; GPS &middot; RFID &middot; GSM</span></div>
+        <div class="card"><h3>Electronic Lock</h3><p>Unlocks only when the correct voltage sequence is applied.</p><span class="tag">Microcontrollers &amp; ICs</span></div>
+        <div class="card"><h3>Post Office Modernization</h3><p>Customer management, parcel tracking and transactions.</p><span class="tag">Java</span></div>
+        <div class="card"><h3>Smart Water Purifier</h3><p>Chlorine monitoring with adaptive purification modes (SIH 2025).</p><span class="tag">IoT &middot; Database</span></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact Me</h2>
+      <p>Interested in working together? Send me an email.</p>
+      <a class="btn" href="mailto:nikeshkannadasan@gmail.com">nikeshkannadasan@gmail.com</a>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Nikesh K</footer>
+</body>
+</html>
